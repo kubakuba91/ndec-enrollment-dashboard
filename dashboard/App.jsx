@@ -804,10 +804,7 @@ function App() {
       <header style={{ background: '#ffffff', borderBottom: '1px solid #d0d7de', padding: '0 24px',
         display: 'flex', alignItems: 'center', height: 54, gap: 14, flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 30, height: 30, borderRadius: 6,
-            background: 'linear-gradient(135deg,#3b82f6,#22d3ee)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 14, fontWeight: 900, color: '#fff' }}>N</div>
+          <img src="dashboard/ndec-logo.png" alt="NDEC" style={{ width: 34, height: 34, objectFit: 'contain' }} />
           <div>
             <div style={{ fontSize: 14, fontWeight: 700, color: '#1f2328', lineHeight: 1 }}>NDEC</div>
             <div style={{ fontSize: 10, color: '#656d76', lineHeight: 1, marginTop: 2 }}>Digital Skills Portal</div>
