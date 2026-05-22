@@ -209,6 +209,32 @@
       object-fit: contain;
     }
 
+    /* ── Mobile ──────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      body {
+        padding: 0;
+        overflow-y: auto;
+      }
+      .page {
+        flex-direction: column;
+        border-radius: 0;
+        min-height: 100%;
+        height: auto;
+      }
+      .hero-panel {
+        display: none;
+      }
+      .login-panel {
+        flex: 1;
+        width: 100%;
+        padding: 40px 28px;
+        min-height: 100vh;
+      }
+      .login-inner {
+        max-width: 100%;
+      }
+    }
+
     /* ── Spinner ─────────────────────────────────────────── */
     @keyframes spin { to { transform: rotate(360deg); } }
     .spinner {
