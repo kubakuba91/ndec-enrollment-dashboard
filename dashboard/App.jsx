@@ -810,7 +810,7 @@ function App() {
             fontSize: 14, fontWeight: 900, color: '#fff' }}>N</div>
           <div>
             <div style={{ fontSize: 14, fontWeight: 700, color: '#1f2328', lineHeight: 1 }}>NDEC</div>
-            <div style={{ fontSize: 10, color: '#656d76', lineHeight: 1, marginTop: 2 }}>Digital Literacy Portal</div>
+            <div style={{ fontSize: 10, color: '#656d76', lineHeight: 1, marginTop: 2 }}>Digital Skills Portal</div>
           </div>
         </div>
         <div style={{ width: 1, height: 26, background: '#d0d7de' }} />
