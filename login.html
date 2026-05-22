@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NDEC — Sign In</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: #f6f8fa;
+      color: #1f2328;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    /* ── Card ─────────────────────────────────────────────── */
+    .card {
+      background: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+      padding: 40px 44px 36px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    /* ── Logo block ───────────────────────────────────────── */
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .logo-wrap img {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+    }
+    /* SVG fallback shown only when the PNG fails to load */
+    .logo-wrap img.hidden { display: none; }
+    .logo-wrap .logo-svg  { display: none; }
+    .logo-wrap img.hidden + .logo-svg { display: block; }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .logo-text .brand {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1f2328;
+      letter-spacing: 0.5px;
+    }
+    .logo-text .tagline {
+      font-size: 11px;
+      color: #656d76;
+      letter-spacing: 0.3px;
+    }
+
+    /* ── Heading ─────────────────────────────────────────── */
+    .card h1 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #1f2328;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .card .subtitle {
+      font-size: 12px;
+      color: #656d76;
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    /* ── Divider ─────────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: #d0d7de;
+      margin-bottom: 24px;
+    }
+
+    /* ── Form ────────────────────────────────────────────── */
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1f2328;
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: #1f2328;
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+      font-family: inherit;
+    }
+    input:focus {
+      border-color: #58a6ff;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(88,166,255,0.15);
+    }
+    .password-wrap {
+      position: relative;
+    }
+    .password-wrap input {
+      padding-right: 40px;
+    }
+    .toggle-pw {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #656d76;
+      padding: 2px 4px;
+      font-size: 14px;
+      line-height: 1;
+      user-select: none;
+    }
+    .toggle-pw:hover { color: #1f2328; }
+
+    /* ── Remember + forgot ───────────────────────────────── */
+    .row-extras {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      margin-top: -4px;
+    }
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #656d76;
+      cursor: pointer;
+      user-select: none;
+    }
+    .remember input[type="checkbox"] {
+      width: 14px; height: 14px;
+      accent-color: #3b82f6;
+      cursor: pointer;
+    }
+    .forgot {
+      font-size: 12px;
+      color: #58a6ff;
+      text-decoration: none;
+    }
+    .forgot:hover { text-decoration: underline; }
+
+    /* ── Error banner ────────────────────────────────────── */
+    .error-banner {
+      display: none;
+      background: #ffebe9;
+      border: 1px solid #f8514930;
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #cf222e;
+      margin-bottom: 16px;
+      align-items: center;
+      gap: 7px;
+    }
+    .error-banner.visible { display: flex; }
+
+    /* ── Submit button ───────────────────────────────────── */
+    .btn-signin {
+      width: 100%;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #3b82f6, #22d3ee);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      letter-spacing: 0.2px;
+      font-family: inherit;
+    }
+    .btn-signin:hover  { opacity: 0.92; }
+    .btn-signin:active { transform: scale(0.99); }
+    .btn-signin:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* ── Footer note ─────────────────────────────────────── */
+    .card-footer {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #eaeef2;
+      text-align: center;
+      font-size: 11px;
+      color: #9198a1;
+    }
+
+    /* ── Below-card note ─────────────────────────────────── */
+    .below-card {
+      margin-top: 18px;
+      font-size: 11px;
+      color: #9198a1;
+      text-align: center;
+    }
+
+    /* ── Spinner ─────────────────────────────────────────── */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+
+      <!-- Logo -->
+      <div class="logo-wrap">
+        <img id="logoImg" src="assets/ndec-logo.png" alt="NDEC logo"
+             onerror="this.classList.add('hidden')">
+        <!-- Inline SVG shown as fallback if PNG is absent -->
+        <svg class="logo-svg" width="88" height="88" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="globe" cx="38%" cy="35%" r="62%">
+              <stop offset="0%"   stop-color="#4fc3f7"/>
+              <stop offset="55%"  stop-color="#1565c0"/>
+              <stop offset="100%" stop-color="#0d2e6b"/>
+            </radialGradient>
+            <clipPath id="circClip"><circle cx="44" cy="44" r="34"/></clipPath>
+          </defs>
+          <!-- Orbital rings -->
+          <ellipse cx="44" cy="54" rx="43" ry="14" fill="none" stroke="#a3c93a" stroke-width="4.5"
+                   stroke-linecap="round" transform="rotate(-18 44 54)"/>
+          <ellipse cx="44" cy="34" rx="43" ry="14" fill="none" stroke="#c8e05a" stroke-width="3"
+                   stroke-linecap="round" transform="rotate(-18 44 34)" opacity="0.55"/>
+          <!-- Globe -->
+          <circle cx="44" cy="44" r="34" fill="url(#globe)" filter="drop-shadow(0 2px 6px rgba(0,0,0,0.35))"/>
+          <!-- Grid tiles -->
+          <g clip-path="url(#circClip)" opacity="0.45">
+            <path d="M18 32 Q44 18 70 32" fill="none" stroke="#7de0f7" stroke-width="1.2"/>
+            <path d="M16 42 Q44 28 72 42" fill="none" stroke="#7de0f7" stroke-width="1.2"/>
+            <path d="M18 52 Q44 38 70 52" fill="none" stroke="#7de0f7" stroke-width="1.2"/>
+            <path d="M22 62 Q44 50 66 62" fill="none" stroke="#7de0f7" stroke-width="1"/>
+            <line x1="28" y1="14" x2="22" y2="74" stroke="#7de0f7" stroke-width="1"/>
+            <line x1="38" y1="10" x2="34" y2="78" stroke="#7de0f7" stroke-width="1"/>
+            <line x1="49" y1="10" x2="48" y2="78" stroke="#7de0f7" stroke-width="1"/>
+            <line x1="60" y1="12" x2="62" y2="76" stroke="#7de0f7" stroke-width="1"/>
+          </g>
+          <!-- NDEC text -->
+          <text x="44" y="49" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif"
+                font-size="14" font-weight="800" fill="#ffffff" letter-spacing="1"
+                style="paint-order:stroke" stroke="#1565c0" stroke-width="0.5">NDEC</text>
+        </svg>
+
+        <div class="logo-text">
+          <span class="brand">NDEC</span>
+          <span class="tagline">Digital Literacy Portal</span>
+        </div>
+      </div>
+
+      <h1>Welcome back</h1>
+      <p class="subtitle">Sign in to the Enrollment Dashboard</p>
+      <div class="divider"></div>
+
+      <form id="loginForm" novalidate>
+
+        <div id="errorBanner" class="error-banner">
+          <span>⚠</span>
+          <span id="errorText">Invalid email or password. Please try again.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email"
+                 placeholder="you@example.com" autocomplete="username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" name="password"
+                   placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">👁</button>
+          </div>
+        </div>
+
+        <div class="row-extras">
+          <label class="remember">
+            <input type="checkbox" id="rememberMe"> Remember me
+          </label>
+          <a href="#" class="forgot">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-signin" id="submitBtn">Sign In</button>
+      </form>
+
+      <div class="card-footer">
+        Access is restricted to authorized NDEC program staff.<br>
+        Contact your administrator if you need access.
+      </div>
+    </div>
+
+    <p class="below-card">© 2026 NDEC · Digital Literacy Portal</p>
+  </div>
+
+  <script>
+    // Toggle password visibility
+    document.getElementById('togglePw').addEventListener('click', function () {
+      const pw = document.getElementById('password');
+      const show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      this.textContent = show ? '🙈' : '👁';
+    });
+
+    // Demo credentials — replace with real auth
+    const DEMO_EMAIL    = 'admin@ndec.org';
+    const DEMO_PASSWORD = 'ndec2026';
+
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const btn      = document.getElementById('submitBtn');
+      const banner   = document.getElementById('errorBanner');
+      const errText  = document.getElementById('errorText');
+
+      banner.classList.remove('visible');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Signing in…';
+
+      setTimeout(() => {
+        if (email === DEMO_EMAIL && password === DEMO_PASSWORD) {
+          btn.textContent = '✓ Redirecting…';
+          setTimeout(() => { window.location.href = 'index.html'; }, 500);
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'Sign In';
+          errText.textContent = !email || !password
+            ? 'Please enter your email and password.'
+            : 'Invalid email or password. Please try again.';
+          banner.classList.add('visible');
+          document.getElementById('password').value = '';
+          document.getElementById('password').focus();
+        }
+      }, 800);
+    });
+  </script>
+</body>
+</html>
