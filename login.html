@@ -7,7 +7,7 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      min-height: 100%;
+      height: 100%;
       color: #1f2328;
       font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       background: #ffffff;
@@ -15,7 +15,7 @@
     }
 
     .page {
-      min-height: calc(100vh - 28px);
+      height: calc(100vh - 28px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -31,7 +31,7 @@
       background: #ffffff;
       border: 1px solid #d0d7de;
       border-radius: 10px;
-      padding: 40px 44px 36px;
+      padding: 28px 36px 24px;
       width: 100%;
       max-width: 400px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.06);
@@ -42,12 +42,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 28px;
+      gap: 6px;
+      margin-bottom: 16px;
     }
     .logo-wrap img {
-      width: 88px;
-      height: 88px;
+      width: 70px;
+      height: 70px;
       object-fit: contain;
     }
     /* SVG fallback shown only when the PNG fails to load */
@@ -85,19 +85,19 @@
       font-size: 12px;
       color: #656d76;
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 16px;
     }
 
     /* ── Divider ─────────────────────────────────────────── */
     .divider {
       height: 1px;
       background: #d0d7de;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     /* ── Form ────────────────────────────────────────────── */
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
     label {
       display: block;
@@ -152,8 +152,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
-      margin-top: -4px;
+      margin-bottom: 14px;
+      margin-top: -2px;
     }
     .remember {
       display: flex;
@@ -212,8 +212,8 @@
 
     /* ── Footer note ─────────────────────────────────────── */
     .card-footer {
-      margin-top: 22px;
-      padding-top: 18px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid #eaeef2;
       text-align: center;
       font-size: 11px;
