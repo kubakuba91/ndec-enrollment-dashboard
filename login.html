@@ -6,8 +6,12 @@
   <title>NDEC — Sign In</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
+    html {
       height: 100%;
+    }
+    body {
+      height: 100%;
+      overflow: hidden;
       color: #1f2328;
       font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       background: #ffffff;
@@ -15,7 +19,7 @@
     }
 
     .page {
-      height: calc(100vh - 28px);
+      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
